@@ -12,6 +12,19 @@
 
 let turnoJugador = true;
 
+// =================================================
+// QUIÉN EMPIEZA SEGÚN VELOCIDAD
+// =================================================
+
+if(jugador.velocidad >= enemigo.velocidad){
+
+    turnoJugador = true;
+
+}else{
+
+    turnoJugador = false;
+}
+
 // =====================================================
 // DATOS DEL JUGADOR
 // =====================================================
@@ -222,7 +235,28 @@ function generarCartas(){
 
             carta.remove();
 
+            // =========================================
+// SI YA NO QUEDAN CARTAS
+// TERMINAR TURNO AUTOMÁTICAMENTE
+// =========================================
+
+const cartasRestantes =
+    document.querySelectorAll(".carta");
+
+if(cartasRestantes.length === 0){
+
+    turnoJugador = false;
+
+    setTimeout(function(){
+
+        turnoEnemigo();
+
+    }, 1000);
+}
+
         });
+
+    
 
 
         // =============================================
@@ -335,16 +369,32 @@ function usarCarta(carta){
     // REVISAR SI EL ENEMIGO MURIÓ
     // =================================================
 
-    if(enemigo.vida <= 0){
+    // =============================================
+// REVISAR VICTORIA
+// =============================================
 
-        alert("¡Ganaste!");
+if(enemigo.vida <= 0){
 
-        // Reiniciar enemigo simple
-        enemigo.vida = 100;
-        enemigo.escudo = 20;
+    enemigo.vida = 0;
 
-        actualizarUI();
-    }
+    actualizarUI();
+
+    alert("¡Ganaste!");
+
+    // =========================================
+    // MOSTRAR BOTÓN REINICIAR
+    // =========================================
+
+    document.getElementById("botonReiniciar")
+
+    .style.display = "block";
+
+    // =========================================
+    // DESACTIVAR TURNO
+    // =========================================
+
+    turnoJugador = false;
+}
 }
 
 
@@ -473,3 +523,124 @@ document.getElementById("botonTurno")
     }, 1000);
 
 });
+
+// =================================================
+// BOTÓN REINICIAR
+// =================================================
+
+document.getElementById("botonReiniciar")
+
+.addEventListener("click", function(){
+
+
+    // =============================================
+    // RESTAURAR JUGADOR
+    // =============================================
+
+    jugador.vida = 100;
+    jugador.escudo = 30;
+
+
+    // =============================================
+    // RESTAURAR ENEMIGO
+    // =============================================
+
+    enemigo.vida = 100;
+    enemigo.escudo = 20;
+
+
+    // =============================================
+    // OCULTAR BOTÓN
+    // =============================================
+
+    document.getElementById("botonReiniciar")
+
+    .style.display = "none";
+
+
+    // =============================================
+    // REGRESAR TURNO
+    // =============================================
+
+    turnoJugador = true;
+
+
+    // =============================================
+    // ACTUALIZAR TODO
+    // =============================================
+
+    actualizarUI();
+
+    generarCartas();
+});
+
+// =================================================
+// BOTÓN REINICIAR
+// =================================================
+
+document.getElementById("botonReiniciar")
+
+.addEventListener("click", function(){
+
+
+    // =============================================
+    // RESTAURAR JUGADOR
+    // =============================================
+
+    jugador.vida = 100;
+    jugador.escudo = 30;
+
+
+    // =============================================
+    // RESTAURAR ENEMIGO
+    // =============================================
+
+    enemigo.vida = 100;
+    enemigo.escudo = 20;
+
+
+    // =============================================
+    // OCULTAR BOTÓN
+    // =============================================
+
+    document.getElementById("botonReiniciar")
+
+    .style.display = "none";
+
+
+    // =============================================
+    // REGRESAR TURNO
+    // =============================================
+
+    turnoJugador = true;
+
+
+    // =============================================
+    // ACTUALIZAR TODO
+    // =============================================
+
+    actualizarUI();
+
+    generarCartas();
+});
+
+// =============================================
+// INICIAR JUEGO
+// =============================================
+
+// Actualizar estadísticas visuales
+actualizarUI();
+
+
+// =============================================
+// EL JUGADOR EMPIEZA
+// =============================================
+
+turnoJugador = true;
+
+
+// =============================================
+// GENERAR LAS PRIMERAS CARTAS
+// =============================================
+
+generarCartas();
