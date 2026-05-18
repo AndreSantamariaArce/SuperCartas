@@ -1,27 +1,255 @@
+<!-- ================================================= -->
+<!-- LE DICE AL NAVEGADOR QUE ES HTML5 -->
+<!-- ================================================= -->
+
 <!DOCTYPE html>
+
+
+<!-- ================================================= -->
+<!-- INICIO DEL DOCUMENTO HTML -->
+<!-- lang="es" INDICA QUE EL IDIOMA ES ESPAÑOL -->
+<!-- ================================================= -->
+
 <html lang="es">
 
+
+<!-- ================================================= -->
+<!-- HEAD -->
+<!-- CONFIGURACIONES DEL DOCUMENTO -->
+<!-- ================================================= -->
+
 <head>
+
+    <!-- ============================================= -->
+    <!-- CODIFICACIÓN UTF-8 -->
+    <!-- PERMITE USAR ACENTOS, Ñ Y EMOJIS -->
+    <!-- ============================================= -->
+
     <meta charset="UTF-8">
+
+
+    <!-- ============================================= -->
+    <!-- TÍTULO QUE APARECE EN LA PESTAÑA -->
+    <!-- ============================================= -->
+
     <title>Juego de Cartas</title>
 
+
+    <!-- ============================================= -->
+    <!-- CONECTA EL ARCHIVO CSS -->
+    <!-- AQUÍ SE CARGAN LOS ESTILOS -->
+    <!-- ============================================= -->
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
+
+<!-- ================================================= -->
+<!-- BODY -->
+<!-- TODO LO VISIBLE DEL JUEGO -->
+<!-- ================================================= -->
 
 <body>
 
-    <h1>Juego de Cartas</h1>
 
-    <button onclick="robarCarta()">
-        Robar Carta
-    </button>
+    <!-- ================================================= -->
+    <!-- ZONA DEL ENEMIGO -->
+    <!-- ================================================= -->
 
-    <div id="carta">
-        Aquí aparecerá tu carta
+    <div class="zonaEnemigo">
+
+
+        <!-- ============================================= -->
+        <!-- CARTA PRINCIPAL DEL ENEMIGO -->
+        <!-- ============================================= -->
+
+        <div class="personaje enemigo">
+
+
+            <!-- ========================================= -->
+            <!-- NOMBRE -->
+            <!-- ========================================= -->
+
+            <h2>Enemigo</h2>
+
+
+            <!-- ========================================= -->
+            <!-- ESTADÍSTICAS -->
+            <!-- ========================================= -->
+
+
+            <!-- VIDA -->
+            <!-- id="vidaEnemigo" -->
+            <!-- JAVASCRIPT CAMBIARÁ ESTE NÚMERO -->
+            <p>
+                ❤️ Vida:
+                <span id="vidaEnemigo">100</span>
+            </p>
+
+
+            <!-- ESCUDO -->
+            <p>
+                🛡️ Escudo:
+                <span id="escudoEnemigo">20</span>
+            </p>
+
+
+            <!-- VELOCIDAD -->
+            <p>
+                ⚡ Velocidad:
+                <span id="velocidadEnemigo">10</span>
+            </p>
+
+
+            <!-- DAÑO -->
+            <p>
+                🗡️ Daño:
+                <span id="danoEnemigo">15</span>
+            </p>
+
+
+            <!-- CRÍTICO -->
+            <p>
+                💥 Crítico:
+                <span id="criticoEnemigo">10</span>%
+            </p>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- CARTAS OCULTAS DEL ENEMIGO -->
+        <!-- EL JUGADOR NO VE SUS CARTAS -->
+        <!-- ================================================= -->
+
+        <div class="cartasOcultas">
+
+
+            <!-- ========================================= -->
+            <!-- CADA DIV REPRESENTA UNA CARTA -->
+            <!-- EL ? SIMULA QUE ESTÁ OCULTA -->
+            <!-- ========================================= -->
+
+            <div class="cartaOculta">?</div>
+            <div class="cartaOculta">?</div>
+            <div class="cartaOculta">?</div>
+            <div class="cartaOculta">?</div>
+            <div class="cartaOculta">?</div>
+
+        </div>
+
     </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTENEDOR DE TUS CARTAS -->
+    <!-- JAVASCRIPT GENERARÁ LAS CARTAS AQUÍ -->
+    <!-- ================================================= -->
+
+    <div id="cartasJugador">
+
+        
+
+        <!-- ============================================= -->
+        <!-- AQUÍ JAVASCRIPT INSERTA LAS CARTAS -->
+        <!-- document.createElement() -->
+        <!-- ============================================= -->
+
+    </div>
+
+<!-- ============================================= -->
+<!-- BOTÓN FINALIZAR TURNO -->
+<!-- CUANDO SE PRESIONA -->
+<!-- TERMINA EL TURNO DEL JUGADOR -->
+<!-- ============================================= -->
+
+<button id="botonTurno">
+
+    Finalizar Turno
+
+</button>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTENEDOR DEL JUGADOR -->
+    <!-- ================================================= -->
+
+    <div class="jugadorContainer">
+
+
+        <!-- ============================================= -->
+        <!-- CARTA PRINCIPAL DEL JUGADOR -->
+        <!-- ============================================= -->
+
+        <div class="personaje jugador">
+
+
+            <!-- NOMBRE -->
+            <h2>Jugador</h2>
+
+
+            <!-- ========================================= -->
+            <!-- ESTADÍSTICAS -->
+            <!-- JAVASCRIPT LAS ACTUALIZA -->
+            <!-- ========================================= -->
+
+
+            <!-- VIDA -->
+            <p>
+                ❤️ Vida:
+                <span id="vidaJugador">100</span>
+            </p>
+
+
+            <!-- ESCUDO -->
+            <p>
+                🛡️ Escudo:
+                <span id="escudoJugador">30</span>
+            </p>
+
+
+            <!-- VELOCIDAD -->
+            <p>
+                ⚡ Velocidad:
+                <span id="velocidadJugador">15</span>
+            </p>
+
+
+            <!-- DAÑO -->
+            <p>
+                🗡️ Daño:
+                <span id="danoJugador">20</span>
+            </p>
+
+
+            <!-- CRÍTICO -->
+            <p>
+                💥 Crítico:
+                <span id="criticoJugador">25</span>%
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONECTAR JAVASCRIPT -->
+    <!-- AQUÍ SE CARGA LA LÓGICA DEL JUEGO -->
+    <!-- ================================================= -->
 
     <script src="script.js"></script>
 
+
 </body>
+
+
+<!-- ================================================= -->
+<!-- FIN DEL DOCUMENTO HTML -->
+<!-- ================================================= -->
 
 </html>
