@@ -2,6 +2,45 @@
 // JUEGO DE CARTAS - SCRIPT PRINCIPAL
 // =====================================================
 
+// =================================================
+// CARGAR HEADER
+// =================================================
+
+fetch("components/header.html")
+
+.then(function(respuesta){
+
+    return respuesta.text();
+
+})
+
+.then(function(data){
+
+    document.getElementById("headerContainer")
+
+    .innerHTML = data;
+});
+
+
+
+// =================================================
+// CARGAR FOOTER
+// =================================================
+
+fetch("components/footer.html")
+
+.then(function(respuesta){
+
+    return respuesta.text();
+
+})
+
+.then(function(data){
+
+    document.getElementById("footerContainer")
+
+    .innerHTML = data;
+});
 
 // =================================================
 // CONTROL DE TURNOS
@@ -644,3 +683,19 @@ turnoJugador = true;
 // =============================================
 
 generarCartas();
+
+// =============================================
+// JavaScript para actualizar vida EN FOOTER
+// =============================================
+
+function actualizarVida(actual, max) {
+  const barra = document.getElementById("vidaBarra");
+  const texto = document.getElementById("vidaTexto");
+
+  let porcentaje = (actual / max) * 100;
+  barra.style.width = porcentaje + "%";
+  texto.textContent = actual + "/" + max;
+}
+
+// Ejemplo: bajar vida a 75
+actualizarVida(75, 100);

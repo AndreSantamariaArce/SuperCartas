@@ -173,3 +173,77 @@ body{
 
     display:none;
 }
+
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+
+#headerJuego {
+  display: flex;
+  justify-content: space-between; /* distribuye izquierda-centro-derecha */
+  align-items: center;            /* alinea verticalmente */
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #ccc;
+}
+
+#botonPause {
+  margin-right: auto; /* asegura que quede a la izquierda */
+}
+
+#dialogoJuego {
+  flex: 1;            /* ocupa espacio central */
+  text-align: center; /* centra el texto */
+}
+
+#nombreCarta {
+  margin-left: auto;  /* asegura que quede a la derecha */
+}
+
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+
+#footerJugador {
+  background: #222;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.stat {
+  font-weight: bold;
+}
+
+.vida {
+  position: relative;
+  width: 80%;
+  height: 20px;
+  margin: 0 auto;
+  background: #555;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vida-barra {
+  height: 100%;
+  width: 100%; /* empieza lleno */
+  background: linear-gradient(to right, #4caf50, #81c784);
+  transition: width 0.3s ease;
+}
+
+#vidaTexto {
+  margin-top: 5px;
+  font-size: 14px;
+}
